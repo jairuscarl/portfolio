@@ -17,7 +17,7 @@ export const profile = {
   tagline: 'Building digital experiences with code, creativity, and a healthy fear of semicolons',
   intro:
     "IT student at Pamantasan ng Lungsod ng Valenzuela. I build responsive web apps, think in systems, and believe knowing why something works matters as much as knowing how. My code is clean. My sleep schedule? We don't talk about that.",
-  photo: img('profile/professional.jpg'),
+  photo: img('profile/professional.webp'),
   email: 'jairuscarlesteban@gmail.com',
   phone: '+63 918 607 6497',
   location: 'Valenzuela, Philippines',
@@ -63,21 +63,21 @@ export const projects = [
   {
     title: 'Tambayan sa Roblox',
     description: 'A social hangout game on Roblox where friends gather and chill in a recreated local neighborhood. Tambay culture, now with better graphics.',
-    image: img('projects/robloxGame.png'),
+    image: img('projects/robloxGame.webp'),
     tags: ['Roblox Studio', 'Game Dev'],
     url: 'https://www.roblox.com/games/6329572310/Tambayan-sa-roblox',
   },
   {
     title: 'Roblox Merch',
     description: 'A custom merchandise store on Roblox offering clothing and accessories for the community. Drip, but make it digital.',
-    image: img('projects/robloxCatalog.png'),
+    image: img('projects/robloxCatalog.webp'),
     tags: ['Roblox', 'Design', 'Store'],
     url: 'https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=ROBLOXIAN+HUSTLERS&CreatorType=Group&salesTypeFilter=1',
   },
   {
     title: 'NetSkills',
     description: 'A tutorial website for learning networking skills, so "have you tried turning it off and on again?" stops being your only move.',
-    image: img('projects/netskill.png'),
+    image: img('projects/netskill.webp'),
     tags: ['Web', 'Education', 'Networking'],
     url: 'https://github.com/jairuscarl/netskill',
     linkLabel: 'View on GitHub',
@@ -85,7 +85,7 @@ export const projects = [
   {
     title: 'Kabakal Fitness Equipment',
     description: 'An online store for gym gear like machines, gloves, and dumbbells, plus an admin side for orders, inventory, and payments. Adding to cart is easier than leg day, guaranteed.',
-    image: img('projects/kabakal.jpg'),
+    image: img('projects/kabakal.webp'),
     tags: ['PHP', 'MySQL', 'E-commerce'],
     url: 'https://github.com/jairuscarl/kabakal',
     linkLabel: 'View on GitHub',
@@ -100,27 +100,27 @@ export const certificateFilters = [
 ]
 
 export const certificates = [
-  { category: 'it', title: 'TESDA NC II', issuer: 'TESDA', description: 'National Certificate in Information and Communications Technology.', image: img('certificates/NC2.jpg') },
-  { category: 'it', title: 'Work Immersion: Web Development', issuer: 'Evotech', description: 'Completion of senior high school work immersion in web development.', image: img('certificates/Evotech-cert.jpg') },
-  { category: 'it', title: 'Intro to Data Analysis with Python', issuer: 'CodeSignal', description: 'Data algorithms, cleaning, analysis and visualization in Python.', image: img('certificates/pythoncert.jpg') },
-  { category: 'it', title: 'Intro to SQL', issuer: 'CodeSignal', description: 'Data querying and retrieval with SQL.', image: img('certificates/codesignal-cert.jpg') },
-  { category: 'it', title: 'SQL Basics', issuer: 'Simplilearn', description: 'SQL fundamentals and database querying.', image: img('certificates/simplilearn-cert.jpeg') },
-  { category: 'non-it', title: 'NROTC', issuer: 'PLV NROTC Unit', description: "Naval Reserve Officers' Training Corps certification.", image: img('certificates/NROTC-cert.jpg') },
-  { category: 'non-it', title: 'Citizens Advancement Training', issuer: 'CAT', description: 'Leadership and citizenship training certification.', image: img('certificates/CAT-cert.jpg') },
+  { category: 'it', title: 'TESDA NC II', issuer: 'TESDA', description: 'National Certificate in Information and Communications Technology.', image: img('certificates/NC2.webp') },
+  { category: 'it', title: 'Work Immersion: Web Development', issuer: 'Evotech', description: 'Completion of senior high school work immersion in web development.', image: img('certificates/Evotech-cert.webp') },
+  { category: 'it', title: 'Intro to Data Analysis with Python', issuer: 'CodeSignal', description: 'Data algorithms, cleaning, analysis and visualization in Python.', image: img('certificates/pythoncert.webp') },
+  { category: 'it', title: 'Intro to SQL', issuer: 'CodeSignal', description: 'Data querying and retrieval with SQL.', image: img('certificates/codesignal-cert.webp') },
+  { category: 'it', title: 'SQL Basics', issuer: 'Simplilearn', description: 'SQL fundamentals and database querying.', image: img('certificates/simplilearn-cert.webp') },
+  { category: 'non-it', title: 'NROTC', issuer: 'PLV NROTC Unit', description: "Naval Reserve Officers' Training Corps certification.", image: img('certificates/NROTC-cert.webp') },
+  { category: 'non-it', title: 'Citizens Advancement Training', issuer: 'CAT', description: 'Leadership and citizenship training certification.', image: img('certificates/CAT-cert.webp') },
 ]
 
 export const gallery = [
-  { image: img('profile/leader.jpg'), caption: 'Leading the formation at PLV NROTC' },
-  { image: img('profile/moccgrad.jpg'), caption: 'Marine Officer Candidate Course closing ceremony' },
-  { image: img('profile/pinningceremony.jpg'), caption: 'Pinning ceremony' },
-  { image: img('profile/royalguardrotc.jpg'), caption: 'Royal Guard, ROTC' },
-  { image: img('profile/3batchrotc.jpg'), caption: 'ROTC batchmates' },
-  { image: img('profile/moccpic.jpg'), caption: 'Marine Officer Candidate Course' },
-  { image: img('profile/ghiliesuit.jpg'), caption: 'Field training' },
-  { image: img('profile/cat.jpg'), caption: 'CAT officer back in senior high' },
-  { image: img('profile/certified.jpg'), caption: 'NC II certified' },
-  { image: img('profile/groupcertified.jpg'), caption: 'NC II batch' },
-  { image: img('profile/workoutpic.jpg'), caption: 'Training at the gym' },
+  { image: img('profile/leader.webp'), caption: 'Leading the formation at PLV NROTC' },
+  { image: img('profile/moccgrad.webp'), caption: 'Marine Officer Candidate Course closing ceremony' },
+  { image: img('profile/pinningceremony.webp'), caption: 'Pinning ceremony' },
+  { image: img('profile/royalguardrotc.webp'), caption: 'Royal Guard, ROTC' },
+  { image: img('profile/3batchrotc.webp'), caption: 'ROTC batchmates' },
+  { image: img('profile/moccpic.webp'), caption: 'Marine Officer Candidate Course' },
+  { image: img('profile/ghiliesuit.webp'), caption: 'Field training' },
+  { image: img('profile/cat.webp'), caption: 'CAT officer back in senior high' },
+  { image: img('profile/certified.webp'), caption: 'NC II certified' },
+  { image: img('profile/groupcertified.webp'), caption: 'NC II batch' },
+  { image: img('profile/workoutpic.webp'), caption: 'Training at the gym' },
 ]
 
 export const highlights = [

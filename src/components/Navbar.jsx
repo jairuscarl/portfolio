@@ -22,8 +22,9 @@ export default function Navbar({ theme, onToggleTheme }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...spring.bouncy, delay: 0.1 }}
         >
-          <Link className="brand mono" to="/">
-            <span className="accent">&lt;</span>JAI<span className="accent">/&gt;</span>
+          <Link className="brand mono" to="/" aria-label="Home">
+            <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo-256.webp`} alt="" width="40" height="40" />
+            <span>JAI</span>
           </Link>
 
           <ul className="nav-links">

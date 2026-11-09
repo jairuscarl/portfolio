@@ -36,3 +36,9 @@ index.php           serves dist/ for XAMPP
 
 To add a page: create it in `src/pages/`, add a `<Route>` in `App.jsx`, and add it to `navLinks` in `data.js`.
 If you rename the Portfolio folder, update `base` in `vite.config.js` and `VITE_BASENAME` in `.env.production`.
+
+## Deploy to InfinityFree
+
+1. `npm run build:host` — builds the site into `upload/` (with its own `.htaccess` for clean URLs).
+2. In the InfinityFree file manager, open `htdocs/`, delete the default `index2.html`, and upload everything inside `upload/` (including `.htaccess`).
+   Or upload `portfolio-infinityfree.zip` there and extract it.
