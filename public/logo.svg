@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 72 1060 1060" role="img" aria-label="JR monogram">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff3b3b"/>
+      <stop offset=".45" stop-color="#e00000"/>
+      <stop offset="1" stop-color="#7a0000"/>
+    </linearGradient>
+    <linearGradient id="redV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff2b2b"/>
+      <stop offset="1" stop-color="#9c0000"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3c3c3e"/>
+      <stop offset=".55" stop-color="#1c1c1e"/>
+      <stop offset="1" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2a2c"/>
+      <stop offset=".6" stop-color="#5a5a5e"/>
+      <stop offset="1" stop-color="#d8d8dc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- R: lower stem sliver that sweeps down-left under the J -->
+  <path fill="url(#steel)" d="M702 618 L742 632 C772 700 762 772 716 830 L445 1032 L658 828 C698 772 716 700 702 618 Z"/>
+
+  <!-- R: leg -->
+  <path fill="url(#red)" d="M655 612 L725 612 L1005 880 C1065 918 1125 932 1188 938 L965 938 Z"/>
+  <path fill="url(#dark)" d="M712 622 L795 622 C895 712 995 830 1110 925 C1060 915 1020 893 990 868 Z"/>
+  <path fill="none" stroke="#b8b8bc" stroke-width="3" stroke-linecap="round" d="M800 624 C900 715 1000 832 1110 925"/>
+
+  <!-- R: bowl (red rim outside, dark face inside) -->
+  <path fill="url(#red)" fill-rule="evenodd" d="M645 342 H860 C968 342 1025 405 1025 478 C1025 556 962 612 860 612 H655 Z
+     M700 358 H856 C950 358 1002 410 1002 478 C1002 548 946 596 856 600 H700 Z"/>
+  <path fill="url(#dark)" fill-rule="evenodd" d="M700 358 H856 C950 358 1002 410 1002 478 C1002 548 946 596 856 600 H700 Z
+     M700 392 H832 C902 392 945 430 945 480 C945 536 902 576 832 582 H700 Z"/>
+  <path fill="none" stroke="#9a9a9e" stroke-width="2.5" d="M832 392 C902 392 945 430 945 480 C945 536 902 576 832 582"/>
+  <!-- R: stem -->
+  <path fill="url(#dark)" d="M645 344 H702 V612 H655 Z"/>
+
+  <!-- J: top serif bar -->
+  <path fill="url(#redV)" d="M233 340 H548 V395 H362 C325 368 287 350 233 340 Z"/>
+  <!-- J: top spike -->
+  <path fill="url(#red)" d="M452 342 C540 330 602 268 630 172 L630 342 Z"/>
+  <path fill="url(#dark)" d="M528 342 C578 322 610 282 628 228 L628 342 Z"/>
+
+  <!-- J: stem and hook -->
+  <path fill="url(#red)" d="M503 342 H630 V760 C630 872 546 936 430 936 C338 936 284 896 250 856 C222 851 196 856 170 866
+     C210 800 272 728 388 696 C330 740 304 792 320 832 C340 878 392 896 442 894 C496 891 503 850 503 800 Z"/>
+  <path fill="url(#dark)" d="M553 342 H628 V760 C628 868 548 928 438 928 C352 928 300 892 268 858
+     C302 882 344 900 396 905 C474 912 553 870 553 772 Z"/>
+  <path fill="none" stroke="#ff4d4d" stroke-width="3" d="M553 345 V772 C553 822 530 866 470 886"/>
+</svg>

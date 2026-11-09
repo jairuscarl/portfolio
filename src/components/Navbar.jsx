@@ -23,7 +23,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           transition={{ ...spring.bouncy, delay: 0.1 }}
         >
           <Link className="brand mono" to="/" aria-label="Home">
-            <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo-256.webp`} alt="" width="40" height="40" />
+            <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="40" height="40" />
             <span>JAI</span>
           </Link>
 
