@@ -1,0 +1,99 @@
+import { useEffect, useRef } from 'react'
+
+const LIFE = 650 // ms a stroke stays on screen
+const INK_LIFE = 1800 // ms while the mouse button is held, so you can actually doodle
+const WIDTH = 4
+
+// A hand-drawn marker line that follows the mouse and fades out, like scribbling on the glass.
+// Each point gets a little wobble and a second, thinner pencil stroke is drawn slightly off the
+// first, which is what makes it look sketched instead of perfectly smooth.
+// The canvas only redraws while there is ink on it; when the trail is gone the loop stops.
+export default function CursorTrail() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!finePointer || reduced) return
+
+    const canvas = ref.current
+    const ctx = canvas.getContext('2d')
+    const points = []
+    let raf = 0
+    let inking = false
+    let colors = ['#ff453a', '#ff9f0a']
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = window.innerWidth * dpr
+      canvas.height = window.innerHeight * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.lineCap = 'round' // resizing a canvas resets its drawing state
+      ctx.lineJoin = 'round'
+    }
+
+    const jitter = () => (Math.random() - 0.5) * 2.4
+    const mid = (a, b, k) => [(a.x + a[k][0] + b.x + b[k][0]) / 2, (a.y + a[k][1] + b.y + b[k][1]) / 2]
+
+    // Draws one smoothed line through the points; `k` picks which wobble offsets it uses (marker or pencil).
+    const stroke = (now, k, color, width, alpha) => {
+      ctx.strokeStyle = color
+      for (let i = 1; i < points.length - 1; i++) {
+        const p = points[i]
+        const t = 1 - (now - p.time) / p.life // 1 = fresh, 0 = gone
+        if (t <= 0) continue
+        const [x0, y0] = mid(points[i - 1], p, k)
+        const [x1, y1] = mid(p, points[i + 1], k)
+        ctx.globalAlpha = alpha * t
+        ctx.lineWidth = width * (0.35 + 0.65 * t)
+        ctx.beginPath()
+        ctx.moveTo(x0, y0)
+        ctx.quadraticCurveTo(p.x + p[k][0], p.y + p[k][1], x1, y1)
+        ctx.stroke()
+      }
+    }
+
+    const draw = (now) => {
+      while (points.length && now - points[0].time > points[0].life) points.shift()
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      if (points.length > 2) {
+        stroke(now, 'marker', colors[0], WIDTH, 0.45)
+        stroke(now, 'pencil', colors[1], WIDTH * 0.4, 0.35)
+      }
+      raf = points.length ? requestAnimationFrame(draw) : 0
+    }
+
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse') return
+      if (!raf) {
+        // Pick up the current theme's colors at the start of each stroke.
+        const css = getComputedStyle(document.documentElement)
+        colors = [css.getPropertyValue('--accent').trim() || colors[0], css.getPropertyValue('--blob-2').trim() || colors[1]]
+        raf = requestAnimationFrame(draw)
+      }
+      const life = inking ? INK_LIFE : LIFE
+      for (const ev of e.getCoalescedEvents?.() ?? [e]) {
+        points.push({ x: ev.clientX, y: ev.clientY, time: performance.now(), life, marker: [jitter(), jitter()], pencil: [jitter() * 1.6, jitter() * 1.6] })
+      }
+      if (points.length > 400) points.splice(0, points.length - 400)
+    }
+
+    const onDown = (e) => { if (e.button === 0) inking = true }
+    const onUp = () => { inking = false }
+
+    resize()
+    window.addEventListener('resize', resize)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onDown, { passive: true })
+    window.addEventListener('pointerup', onUp, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', resize)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+    }
+  }, [])
+
+  return <canvas className="cursor-trail" ref={ref} aria-hidden="true" />
+}

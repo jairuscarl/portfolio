@@ -5,6 +5,7 @@ import { navLinks, profile } from './data'
 import { useTheme } from './hooks'
 import { spring } from './motion'
 import Backdrop from './components/Backdrop'
+import CursorTrail from './components/CursorTrail'
 import Lightbox from './components/Lightbox'
 import Navbar from './components/Navbar'
 import About from './pages/About'
@@ -75,6 +76,8 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
+
+        <CursorTrail />
 
         <AnimatePresence>
           {viewer && (

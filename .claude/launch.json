@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
+    { "name": "dev", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5173", "--strictPort"], "port": 5173 },
     { "name": "upload-preview", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "preview", "--mode", "infinityfree", "--port", "4173", "--strictPort"], "port": 4173 }
   ]
 }

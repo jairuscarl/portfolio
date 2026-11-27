@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaExpand } from 'react-icons/fa6'
 import { certificateFilters, certificates } from '../data'
-import { mediaId, spring } from '../motion'
+import { mediaId } from '../motion'
 import Reveal from '../components/Reveal'
+import Segmented from '../components/Segmented'
 import SectionHead from '../components/SectionHead'
 
 const countFor = (id) => (id === 'all' ? certificates.length : certificates.filter((c) => c.category === id).length)
@@ -21,20 +22,7 @@ export default function Certificates({ onOpenImage }) {
         description="Proof that I don't just Google things. I finish the courses too. Click any card to see it up close."
       />
 
-      <Reveal className="segmented liquid" role="group" aria-label="Filter certificates">
-        {certificateFilters.map(({ id, label }) => (
-          <button
-            key={id}
-            className={`segment ${filter === id ? 'is-active' : ''}`}
-            aria-pressed={filter === id}
-            onClick={() => setFilter(id)}
-          >
-            {filter === id && <motion.span className="segment-pill" layoutId="segment-pill" transition={spring.bouncy} />}
-            <span>{label}</span>
-            <span className="segment-count">{countFor(id)}</span>
-          </button>
-        ))}
-      </Reveal>
+      <Segmented id="cert" label="Filter certificates" items={certificateFilters} value={filter} onChange={setFilter} countFor={countFor} />
 
       {/* Cards that stay glide to their new spot; the rest shrink away or grow in. */}
       <ul className="cards-grid" style={{ position: 'relative' }}>

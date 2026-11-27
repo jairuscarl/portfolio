@@ -1,18 +1,31 @@
-import { motion } from 'motion/react'
-import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
-import { projects } from '../data'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { FaArrowUpRightFromSquare, FaStar } from 'react-icons/fa6'
+import { projectFilters, projects } from '../data'
 import { useTilt } from '../hooks'
+import CountUp from '../components/CountUp'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
+import Segmented from '../components/Segmented'
 
-function ProjectCard({ project }) {
-  const tilt = useTilt(5)
+const countFor = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.category === id).length)
+const pad = (n) => String(n).padStart(2, '0')
+
+function ProjectCard({ project, number }) {
+  const tilt = useTilt(project.featured ? 2 : 5)
   return (
-    <motion.article className="card glass" {...tilt}>
+    <motion.article className={`card glass ${project.featured ? 'is-featured' : ''}`} {...tilt}>
       <div className="card-media">
         <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" decoding="async" />
+        {project.featured && (
+          <span className="card-badge liquid"><FaStar aria-hidden="true" /> Featured</span>
+        )}
       </div>
       <div className="card-body">
+        <span className="card-eyebrow mono">
+          {pad(number)}
+          {project.role && <> · Team project · {project.role}</>}
+        </span>
         <h3 className="card-title">{project.title}</h3>
         <p className="card-text">{project.description}</p>
         <ul className="tags">
@@ -33,21 +46,41 @@ function ProjectCard({ project }) {
 }
 
 export default function Projects() {
+  const [filter, setFilter] = useState('all')
+  const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
+
   return (
     <section className="page shell">
       <SectionHead
         index="02"
         title="Featured"
         accent="Projects"
-        description="Things I've built, from Roblox games to full-stack web apps. All of them compile (eventually)."
+        description="Things I've built, from Unity and Roblox games to full-stack web apps. All of them compile (eventually)."
       />
 
-      <ul className="cards-grid">
-        {projects.map((project, i) => (
-          <Reveal as="li" key={project.title} delay={(i % 2) * 100}>
-            <ProjectCard project={project} />
-          </Reveal>
-        ))}
+      <div className="projects-bar">
+        <Reveal className="project-count" aria-label={`${projects.length} projects`}>
+          <span className="project-count-num accent-text" aria-hidden="true"><CountUp value={projects.length} format={pad} /></span>
+          <span className="project-count-label" aria-hidden="true">projects shipped<br />and counting</span>
+        </Reveal>
+        <Segmented id="project" label="Filter projects" items={projectFilters} value={filter} onChange={setFilter} countFor={countFor} />
+      </div>
+
+      <ul className="cards-grid" style={{ position: 'relative' }}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          {shown.map((project, i) => (
+            <Reveal
+              as="li"
+              key={project.title}
+              className={project.featured ? 'is-wide' : undefined}
+              delay={(i % 2) * 100}
+              layout
+              exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25 } }}
+            >
+              <ProjectCard project={project} number={projects.indexOf(project) + 1} />
+            </Reveal>
+          ))}
+        </AnimatePresence>
       </ul>
     </section>
   )

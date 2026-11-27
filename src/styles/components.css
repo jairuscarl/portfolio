@@ -344,6 +344,85 @@
   background: var(--fill);
 }
 
+/* Featured project: a wide spotlight card, image beside the text on larger screens. */
+.cards-grid > .is-wide { grid-column: 1 / -1; }
+
+@media (min-width: 761px) {
+  .card.is-featured { flex-direction: row; }
+  .card.is-featured .card-media { flex: 1.45; aspect-ratio: auto; min-height: 340px; }
+  .card.is-featured .card-body { flex: 1; padding: 30px 32px 32px; }
+  .card.is-featured .card-title { font-size: clamp(26px, 2.6vw, 34px); }
+}
+
+.card.is-featured .card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 20% 0%, transparent 55%, rgba(255, 69, 58, 0.25));
+  pointer-events: none;
+}
+
+.card-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  --tint: rgba(0, 0, 0, 0.32);
+}
+
+.card-badge svg { color: #ffd60a; }
+
+/* ─── Project count ──────────────────────────────────────── */
+.projects-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 32px;
+}
+
+.projects-bar .segmented { margin-bottom: 0; }
+
+.project-count { display: flex; align-items: center; gap: 16px; }
+
+.project-count-num {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 10vw, 120px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 8px 30px var(--accent-glow));
+}
+
+.project-count-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-secondary);
+}
+
+/* ─── Cursor trail ───────────────────────────────────────── */
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* ─── Footer ─────────────────────────────────────────────── */
 .footer {
   display: flex;

@@ -59,8 +59,30 @@ export const skills = [
   { name: 'REST APIs', icon: TbApi, color: '#f7253d' },
 ]
 
+// Filter tabs on the Projects page; `category` on each project must match an id here.
+export const projectFilters = [
+  { id: 'all', label: 'All' },
+  { id: 'game', label: 'Games' },
+  { id: 'web', label: 'Web' },
+  { id: 'design', label: 'Design' },
+]
+
+// `featured` gets the wide spotlight card; `role` shows what I did on team projects.
 export const projects = [
   {
+    category: 'game',
+    featured: true,
+    title: 'Ten Days to Sundown',
+    description:
+      "A survival card game built in Unity with my groupmates. Ten days until the sun goes down, a bunker with two seats, and players trading, scavenging and backstabbing over food, water and medicine. I was the team's developer, so if the bots betray you, that's on me.",
+    image: img('projects/tenDaysToSundown.webp'),
+    tags: ['Unity', 'C#', 'Card Game', 'Team Project'],
+    role: 'Developer',
+    url: 'https://github.com/vartcadestudios/Vartcade-Studios',
+    linkLabel: 'View on GitHub',
+  },
+  {
+    category: 'game',
     title: 'Tambayan sa Roblox',
     description: 'A social hangout game on Roblox where friends gather and chill in a recreated local neighborhood. Tambay culture, now with better graphics.',
     image: img('projects/robloxGame.webp'),
@@ -68,6 +90,7 @@ export const projects = [
     url: 'https://www.roblox.com/games/6329572310/Tambayan-sa-roblox',
   },
   {
+    category: 'design',
     title: 'Roblox Merch',
     description: 'A custom merchandise store on Roblox offering clothing and accessories for the community. Drip, but make it digital.',
     image: img('projects/robloxCatalog.webp'),
@@ -75,6 +98,7 @@ export const projects = [
     url: 'https://www.roblox.com/catalog?taxonomy=tZsUsd2BqGViQrJ9Vs3Wah&CreatorName=ROBLOXIAN+HUSTLERS&CreatorType=Group&salesTypeFilter=1',
   },
   {
+    category: 'web',
     title: 'NetSkills',
     description: 'A tutorial website for learning networking skills, so "have you tried turning it off and on again?" stops being your only move.',
     image: img('projects/netskill.webp'),
@@ -83,6 +107,7 @@ export const projects = [
     linkLabel: 'View on GitHub',
   },
   {
+    category: 'web',
     title: 'Kabakal Fitness Equipment',
     description: 'An online store for gym gear like machines, gloves, and dumbbells, plus an admin side for orders, inventory, and payments. Adding to cart is easier than leg day, guaranteed.',
     image: img('projects/kabakal.webp'),
