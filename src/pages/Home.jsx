@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
+import { motion, useScroll, useTransform } from 'motion/react'
 import { Link } from 'react-router'
 import { highlights, profile } from '../data'
 import { useMediaQuery, useTilt } from '../hooks'
 import { focusIn, spring, stagger } from '../motion'
 import CountUp from '../components/CountUp'
-import { nextTrailMode, useTrailMode } from '../trail'
+import { nextTrailMode } from '../trail'
 
 export default function Home() {
   const hero = useRef(null)
@@ -14,17 +14,7 @@ export default function Home() {
   const canHover = useMediaQuery('(hover: hover)')
   const [flipped, setFlipped] = useState(false)
 
-  // Easter egg: clicking the role pill cycles the cursor trail (scribble → binary → off) and
-  // flashes a tiny console-style note so you know it worked.
-  const trailMode = useTrailMode()
-  const [showTrailNote, setShowTrailNote] = useState(false)
-  const noteTimer = useRef(0)
-  const onRoleClick = () => {
-    nextTrailMode()
-    setShowTrailNote(true)
-    clearTimeout(noteTimer.current)
-    noteTimer.current = setTimeout(() => setShowTrailNote(false), 1600)
-  }
+  // Easter egg: clicking the role pill silently cycles the cursor trail (scribble → binary → off).
 
   // apple.com-style scroll choreography: the headline recedes and the portrait drifts as you scroll away.
   // Desktop only: on tablets and phones the hero stacks into one tall column (same 900px breakpoint as
@@ -47,25 +37,10 @@ export default function Home() {
           style={{ opacity: scrollFx ? contentOpacity : 1 }}
         >
           <motion.div className="kicker-row" variants={focusIn}>
-            <button className="kicker liquid is-thin" onClick={onRoleClick}>
+            <button className="kicker liquid is-thin" onClick={nextTrailMode}>
               <span className="kicker-dot" aria-hidden="true" />
               {profile.role}
             </button>
-            <AnimatePresence>
-              {showTrailNote && (
-                <motion.span
-                  key="trail-note"
-                  className="trail-note mono"
-                  role="status"
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={spring.snappy}
-                >
-                  {'// trail: '}{trailMode}
-                </motion.span>
-              )}
-            </AnimatePresence>
           </motion.div>
           <motion.h1 className="hero-name" variants={focusIn} style={{ scale: scrollFx ? nameScale : 1 }}>
             <span className="accent-text">{profile.brand}</span>

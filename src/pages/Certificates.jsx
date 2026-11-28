@@ -6,11 +6,13 @@ import { mediaId } from '../motion'
 import Reveal from '../components/Reveal'
 import Segmented from '../components/Segmented'
 import SectionHead from '../components/SectionHead'
+import ViewToggle, { useView } from '../components/ViewToggle'
 
 const countFor = (id) => (id === 'all' ? certificates.length : certificates.filter((c) => c.category === id).length)
 
 export default function Certificates({ onOpenImage }) {
   const [filter, setFilter] = useState('all')
+  const [view, setView] = useView('certificates')
   const shown = filter === 'all' ? certificates : certificates.filter((c) => c.category === filter)
 
   return (
@@ -22,10 +24,13 @@ export default function Certificates({ onOpenImage }) {
         description="Proof that I don't just Google things. I finish the courses too. Click any card to see it up close."
       />
 
-      <Segmented id="cert" label="Filter certificates" items={certificateFilters} value={filter} onChange={setFilter} countFor={countFor} />
+      <div className="toolbar">
+        <Segmented id="cert" label="Filter certificates" items={certificateFilters} value={filter} onChange={setFilter} countFor={countFor} />
+        <ViewToggle id="cert" value={view} onChange={setView} />
+      </div>
 
       {/* Cards that stay glide to their new spot; the rest shrink away or grow in. */}
-      <ul className="cards-grid" style={{ position: 'relative' }}>
+      <ul className={`cards-grid view-${view}`} style={{ position: 'relative' }}>
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((cert, i) => (
             <Reveal

@@ -8,6 +8,7 @@ import CountUp from '../components/CountUp'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
 import Segmented from '../components/Segmented'
+import ViewToggle, { useView } from '../components/ViewToggle'
 
 const countFor = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.category === id).length)
 const pad = (n) => String(n).padStart(2, '0')
@@ -16,10 +17,10 @@ const pad = (n) => String(n).padStart(2, '0')
 const screenshotsOf = (project) =>
   (project.gallery || [project.image]).map((image, i) => ({ image, caption: i ? `${project.title} (${i + 1})` : project.title }))
 
-function ProjectCard({ project, number, onOpenImage }) {
-  const tilt = useTilt(project.featured ? 2 : 5)
+function ProjectCard({ project, number, wide, onOpenImage }) {
+  const tilt = useTilt(wide ? 2 : 5)
   return (
-    <motion.article className={`card glass ${project.featured ? 'is-featured' : ''}`} {...tilt}>
+    <motion.article className={`card glass ${wide ? 'is-featured' : ''}`} {...tilt}>
       <button
         className="card-media card-media-btn"
         onClick={() => onOpenImage(screenshotsOf(project), 0)}
@@ -57,6 +58,7 @@ function ProjectCard({ project, number, onOpenImage }) {
 
 export default function Projects({ onOpenImage }) {
   const [filter, setFilter] = useState('all')
+  const [view, setView] = useView('projects')
   const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
 
   return (
@@ -73,23 +75,30 @@ export default function Projects({ onOpenImage }) {
           <span className="project-count-num accent-text" aria-hidden="true"><CountUp value={projects.length} format={pad} /></span>
           <span className="project-count-label" aria-hidden="true">projects shipped<br />and counting</span>
         </Reveal>
-        <Segmented id="project" label="Filter projects" items={projectFilters} value={filter} onChange={setFilter} countFor={countFor} />
+        <div className="toolbar">
+          <Segmented id="project" label="Filter projects" items={projectFilters} value={filter} onChange={setFilter} countFor={countFor} />
+          <ViewToggle id="project" value={view} onChange={setView} />
+        </div>
       </div>
 
-      <ul className="cards-grid" style={{ position: 'relative' }}>
+      <ul className={`cards-grid view-${view}`} style={{ position: 'relative' }}>
         <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((project, i) => (
+          {shown.map((project, i) => {
+            // The featured project only gets its wide spotlight card in the normal layout.
+            const wide = project.featured && view === 'normal'
+            return (
             <Reveal
               as="li"
               key={project.title}
-              className={project.featured ? 'is-wide' : undefined}
+              className={wide ? 'is-wide' : undefined}
               delay={(i % 2) * 100}
               layout
               exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25 } }}
             >
-              <ProjectCard project={project} number={projects.indexOf(project) + 1} onOpenImage={onOpenImage} />
+              <ProjectCard project={project} number={projects.indexOf(project) + 1} wide={wide} onOpenImage={onOpenImage} />
             </Reveal>
-          ))}
+            )
+          })}
         </AnimatePresence>
       </ul>
     </section>

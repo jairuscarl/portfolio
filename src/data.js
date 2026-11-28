@@ -85,6 +85,17 @@ export const projects = [
     linkLabel: 'View on GitHub',
   },
   {
+    category: 'web',
+    title: 'Vairus University',
+    description:
+      'An online enrollment portal for a school. Admins manage students, courses, subjects, sections and schedules, approve enrollment requests, and export filtered reports as CSV or PDF. Students pick subjects, track their requests and see their approved schedule. Enrollment season, minus the long lines.',
+    image: img('projects/vairus-1.webp'),
+    gallery: [1, 2, 3, 4, 5].map((n) => img(`projects/vairus-${n}.webp`)),
+    tags: ['PHP', 'MySQL', 'JavaScript', 'Enrollment System'],
+    url: 'https://github.com/hideuu/vairus-university',
+    linkLabel: 'View on GitHub',
+  },
+  {
     category: 'game',
     title: 'Tambayan sa Roblox',
     description: 'A social hangout game on Roblox where friends gather and chill in a recreated local neighborhood. Tambay culture, now with better graphics.',
@@ -112,9 +123,11 @@ export const projects = [
   {
     category: 'web',
     title: 'Kabakal Fitness Equipment',
-    description: 'An online store for gym gear like machines, gloves, and dumbbells, plus an admin side for orders, inventory, and payments. Adding to cart is easier than leg day, guaranteed.',
-    image: img('projects/kabakal.webp'),
-    tags: ['PHP', 'MySQL', 'E-commerce'],
+    description:
+      'A complete online store and shop system for a gym equipment business. Customers shop boxing gear, machines and bundles; the admin dashboard runs everything from POS and inventory to orders, payments, sales reports and item performance. Adding to cart is easier than leg day, guaranteed.',
+    image: img('projects/kabakal-1.webp'),
+    gallery: [1, 2, 3, 4].map((n) => img(`projects/kabakal-${n}.webp`)),
+    tags: ['PHP', 'MySQL', 'E-commerce', 'POS', 'Inventory', 'Admin Dashboard'],
     url: 'https://github.com/jairuscarl/kabakal',
     linkLabel: 'View on GitHub',
   },

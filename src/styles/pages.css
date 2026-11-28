@@ -37,8 +37,6 @@ main { min-height: 100vh; min-height: 100svh; }
   margin-bottom: 24px;
 }
 
-.trail-note { font-size: 12px; color: #30d158; white-space: nowrap; }
-
 .kicker {
   display: inline-flex;
   align-items: center;
@@ -466,7 +464,7 @@ a.list-row:active { background: var(--fill-hover); }
   .hero-stat dd { font-size: 24px; }
   .hero-cta .btn { flex: 1; }
   .about-text { padding: 26px 22px; }
-  .cards-grid { grid-template-columns: 1fr; }
+  .cards-grid.view-normal { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
   .skill-card { padding: 18px 6px 14px; }
   .skill-icon { font-size: 28px; }
