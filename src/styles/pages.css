@@ -30,11 +30,20 @@ main { min-height: 100vh; min-height: 100svh; }
   align-items: center;
 }
 
+.kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.trail-note { font-size: 12px; color: #30d158; white-space: nowrap; }
+
 .kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 24px;
+  cursor: default; /* it's a secret, so it doesn't look clickable */
   padding: 7px 16px 7px 12px;
   border-radius: var(--pill);
   font-size: 13px;
@@ -53,13 +62,33 @@ main { min-height: 100vh; min-height: 100svh; }
 @keyframes breathe { 50% { box-shadow: 0 0 0 6px rgba(48, 209, 88, 0); } }
 
 .hero-name {
-  margin-bottom: 20px;
-  font-size: clamp(46px, 6.6vw, 84px);
+  margin-bottom: 14px;
+  font-size: clamp(64px, 10vw, 128px);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  filter: drop-shadow(0 10px 40px var(--accent-glow));
   transform-origin: left center;
   will-change: transform;
+}
+
+.hero-realname {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 22px;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg-secondary);
+}
+
+.hero-brandnote {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--accent);
 }
 
 .hero-role {
@@ -120,6 +149,41 @@ main { min-height: 100vh; min-height: 100svh; }
   border-radius: 34px;
 }
 
+/* Portrait flips over to show the Zuqwise logo: hover on PC, tap on touch screens (see Home.jsx). */
+.flip {
+  display: block;
+  width: 100%;
+  perspective: 1400px;
+  border-radius: 34px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--spring-bouncy);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.portrait-frame .flip-back {
+  object-fit: contain;
+  padding: 8%;
+  background: radial-gradient(closest-side, rgba(255, 30, 40, 0.22), transparent 75%), #000;
+  transform: rotateY(180deg);
+}
+
+.flip.is-flipped .flip-inner,
+.flip:focus-visible .flip-inner { transform: rotateY(180deg); }
+
+@media (hover: hover) {
+  .flip:hover .flip-inner { transform: rotateY(180deg); }
+}
+
 /* ─── About ──────────────────────────────────────────────── */
 .about-grid {
   display: grid;
@@ -155,6 +219,13 @@ main { min-height: 100vh; min-height: 100svh; }
 }
 
 .info-name { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.025em; }
+.info-brand { margin-top: 2px; font-size: 13px; color: var(--fg-tertiary); }
+.brand-note {
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+}
 .info-role { margin-bottom: 24px; font-size: 15px; color: var(--accent); }
 
 .info-list {
@@ -204,6 +275,25 @@ main { min-height: 100vh; min-height: 100svh; }
 
 .skill-card:hover .skill-icon { color: var(--brand); transform: scale(1.12); }
 .skill-name { font-size: 13px; font-weight: 500; text-align: center; color: var(--fg-secondary); }
+
+/* Games wear their colors all the time; skills only light up on hover. */
+.games-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.game-card { gap: 8px; }
+.game-card .skill-icon { margin-bottom: 4px; color: var(--brand); filter: drop-shadow(0 4px 14px color-mix(in srgb, var(--brand) 45%, transparent)); }
+.game-card .skill-name { font-weight: 600; color: var(--fg); }
+.game-genre { font-size: 11px; color: var(--fg-tertiary); }
+
+/* Official logo images sit in the same 40px-tall slot as the icons, so every card lines up. */
+.game-card .skill-icon { height: 40px; }
+.game-logo {
+  height: 40px;
+  max-width: 100%;
+  margin-bottom: 4px;
+  object-fit: contain;
+  transition: transform var(--t-bouncy);
+}
+.skill-card:hover .game-logo { transform: scale(1.08); }
+[data-theme='dark'] .game-logo.is-mono { filter: invert(1); }
 
 .gallery { columns: 4 220px; column-gap: 14px; }
 .gallery > li { break-inside: avoid; margin-bottom: 14px; }
@@ -360,7 +450,8 @@ a.list-row:active { background: var(--fill-hover); }
   .portrait-frame img { border-radius: 28px; }
   .hero-name { transform-origin: center; }
   .hero-desc { margin-inline: auto; }
-  .hero-cta { justify-content: center; }
+  .hero-cta, .kicker-row { justify-content: center; }
+  .hero-realname { align-items: center; }
 
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
   .info-card { position: static; }
@@ -379,6 +470,7 @@ a.list-row:active { background: var(--fill-hover); }
   .skills-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
   .skill-card { padding: 18px 6px 14px; }
   .skill-icon { font-size: 28px; }
+  .games-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery { columns: 2; column-gap: 10px; }
   .gallery > li { margin-bottom: 10px; }
   .gallery-caption { opacity: 1; visibility: visible; transform: none; font-size: 11px; }

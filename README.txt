@@ -30,4 +30,5 @@ WHERE THINGS ARE
 src/data.js       -> your info, projects, certificates, gallery
 src/pages/        -> each page (Home, About, Projects, ...)
 public/images/    -> photos (use .webp to keep the site small)
-public/logo.svg   -> JR logo (navbar + favicon.svg)
+public/logo.svg   -> Zuqwise logo (navbar + back of the flipping home photo)
+public/favicon.svg, favicon-32.png, favicon.ico, apple-touch-icon.png -> browser/phone icons

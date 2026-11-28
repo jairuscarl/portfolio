@@ -31,7 +31,7 @@ function Layout({ theme, onToggleTheme }) {
 
   useEffect(() => {
     const page = navLinks.find((link) => link.to === pathname)
-    document.title = page && page.to !== '/' ? `${page.label} | ${profile.name}` : `${profile.name} | Portfolio`
+    document.title = page && page.to !== '/' ? `${page.label} | ${profile.brand}` : `${profile.brand} | ${profile.name}`
   }, [pathname])
 
   return (
@@ -48,7 +48,7 @@ function Layout({ theme, onToggleTheme }) {
       </main>
 
       <footer className="footer shell">
-        <span>&copy; {new Date().getFullYear()} {profile.name}</span>
+        <span>&copy; {new Date().getFullYear()} {profile.brand} · {profile.name}</span>
         <Link to="/contact">Say hi, I don't bite →</Link>
       </footer>
     </>
@@ -70,7 +70,7 @@ export default function App() {
           <Route element={<Layout theme={theme} onToggleTheme={toggleTheme} />}>
             <Route index element={<Home />} />
             <Route path="about" element={<About onOpenImage={openImage} />} />
-            <Route path="projects" element={<Projects />} />
+            <Route path="projects" element={<Projects onOpenImage={openImage} />} />
             <Route path="certificates" element={<Certificates onOpenImage={openImage} />} />
             <Route path="contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

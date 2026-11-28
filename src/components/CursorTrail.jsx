@@ -1,13 +1,17 @@
 import { useEffect, useRef } from 'react'
+import { getTrailMode, subscribeTrail } from '../trail'
 
 const LIFE = 650 // ms a stroke stays on screen
 const INK_LIFE = 1800 // ms while the mouse button is held, so you can actually doodle
 const WIDTH = 4
+const BIT_LIFE = 800 // ms a binary digit stays on screen
+const BIT_GAP = 9 // px the mouse travels between digits
 
-// A hand-drawn marker line that follows the mouse and fades out, like scribbling on the glass.
-// Each point gets a little wobble and a second, thinner pencil stroke is drawn slightly off the
-// first, which is what makes it look sketched instead of perfectly smooth.
-// The canvas only redraws while there is ink on it; when the trail is gone the loop stops.
+// Two trail styles (see trail.js):
+// - scribble: a hand-drawn marker line that fades out. Each point gets a little wobble and a second,
+//   thinner pencil stroke is drawn slightly off the first, so it looks sketched instead of smooth.
+// - binary: small 0s and 1s in random greens that drift down and fade, like leaking code.
+// The canvas only redraws while something is on it; when the trail is gone the loop stops.
 export default function CursorTrail() {
   const ref = useRef(null)
 
@@ -19,6 +23,8 @@ export default function CursorTrail() {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const points = []
+    const bits = []
+    let last = null // where the previous digit was dropped
     let raf = 0
     let inking = false
     let colors = ['#ff453a', '#ff9f0a']
@@ -30,6 +36,8 @@ export default function CursorTrail() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.lineCap = 'round' // resizing a canvas resets its drawing state
       ctx.lineJoin = 'round'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
     }
 
     const jitter = () => (Math.random() - 0.5) * 2.4
@@ -53,33 +61,79 @@ export default function CursorTrail() {
       }
     }
 
+    const drawBits = (now) => {
+      for (const b of bits) {
+        const age = now - b.time
+        ctx.globalAlpha = 0.85 * (1 - age / BIT_LIFE)
+        ctx.fillStyle = b.color
+        ctx.font = `600 ${b.size}px 'JetBrains Mono', ui-monospace, monospace`
+        ctx.fillText(b.char, b.x + b.vx * age, b.y + b.vy * age)
+      }
+    }
+
     const draw = (now) => {
       while (points.length && now - points[0].time > points[0].life) points.shift()
+      while (bits.length && now - bits[0].time > BIT_LIFE) bits.shift()
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       if (points.length > 2) {
         stroke(now, 'marker', colors[0], WIDTH, 0.45)
         stroke(now, 'pencil', colors[1], WIDTH * 0.4, 0.35)
       }
-      raf = points.length ? requestAnimationFrame(draw) : 0
+      drawBits(now)
+      raf = points.length || bits.length ? requestAnimationFrame(draw) : 0
+    }
+
+    const addBits = (x, y, now) => {
+      if (!last) last = { x, y }
+      const dist = Math.hypot(x - last.x, y - last.y)
+      for (let d = BIT_GAP; d <= dist; d += BIT_GAP) {
+        const k = d / dist
+        bits.push({
+          x: last.x + (x - last.x) * k + (Math.random() - 0.5) * 8,
+          y: last.y + (y - last.y) * k + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 0.02,
+          vy: 0.02 + Math.random() * 0.03, // px per ms, a slow fall
+          char: Math.random() < 0.5 ? '0' : '1',
+          size: 9 + Math.round(Math.random() * 3),
+          color: `hsl(${105 + Math.random() * 45} ${70 + Math.random() * 30}% ${45 + Math.random() * 25}%)`,
+          time: now,
+        })
+      }
+      if (dist >= BIT_GAP) last = { x, y }
+      if (bits.length > 300) bits.splice(0, bits.length - 300)
     }
 
     const onMove = (e) => {
       if (e.pointerType !== 'mouse') return
+      const mode = getTrailMode()
+      if (mode === 'off') return
       if (!raf) {
         // Pick up the current theme's colors at the start of each stroke.
         const css = getComputedStyle(document.documentElement)
         colors = [css.getPropertyValue('--accent').trim() || colors[0], css.getPropertyValue('--blob-2').trim() || colors[1]]
         raf = requestAnimationFrame(draw)
       }
+      const now = performance.now()
+      if (mode === 'binary') {
+        addBits(e.clientX, e.clientY, now)
+        return
+      }
       const life = inking ? INK_LIFE : LIFE
       for (const ev of e.getCoalescedEvents?.() ?? [e]) {
-        points.push({ x: ev.clientX, y: ev.clientY, time: performance.now(), life, marker: [jitter(), jitter()], pencil: [jitter() * 1.6, jitter() * 1.6] })
+        points.push({ x: ev.clientX, y: ev.clientY, time: now, life, marker: [jitter(), jitter()], pencil: [jitter() * 1.6, jitter() * 1.6] })
       }
       if (points.length > 400) points.splice(0, points.length - 400)
     }
 
     const onDown = (e) => { if (e.button === 0) inking = true }
     const onUp = () => { inking = false }
+
+    // Switching style wipes whatever is on screen so the old trail doesn't linger.
+    const unsubscribe = subscribeTrail(() => {
+      points.length = 0
+      bits.length = 0
+      last = null
+    })
 
     resize()
     window.addEventListener('resize', resize)
@@ -88,6 +142,7 @@ export default function CursorTrail() {
     window.addEventListener('pointerup', onUp, { passive: true })
     return () => {
       cancelAnimationFrame(raf)
+      unsubscribe()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onDown)

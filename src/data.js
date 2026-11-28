@@ -3,21 +3,23 @@ import {
   SiBootstrap, SiCss, SiExpress, SiFirebase, SiGit, SiGithub, SiHtml5, SiJavascript,
   SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiPhp, SiReact, SiTailwindcss, SiTypescript,
 } from 'react-icons/si'
+import { SiChessdotcom, SiRoblox, SiValorant } from 'react-icons/si'
 import { TbApi } from 'react-icons/tb'
-import { FaDiscord, FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa'
+import { FaDiscord, FaFacebookF, FaGithub, FaInstagram, FaLinkedinIn, FaTiktok, FaYoutube } from 'react-icons/fa'
 
 // Resolves a file in public/images regardless of where the site is hosted.
 export const img = (path) => `${import.meta.env.BASE_URL}images/${path}`
 
 export const profile = {
+  brand: 'Zuqwise', // my IGN, and the name I'm building my brand under
   name: 'Jairus Carl F. Esteban',
-  firstName: 'Jairus Carl F.',
-  lastName: 'Esteban',
+  brandNote: 'Zuqwise is my IGN, and soon, my brand.',
   role: 'Full Stack Developer',
   tagline: 'Building digital experiences with code, creativity, and a healthy fear of semicolons',
   intro:
     "IT student at Pamantasan ng Lungsod ng Valenzuela. I build responsive web apps, think in systems, and believe knowing why something works matters as much as knowing how. My code is clean. My sleep schedule? We don't talk about that.",
   photo: img('profile/professional.webp'),
+  logo: `${import.meta.env.BASE_URL}logo.svg`,
   email: 'jairuscarlesteban@gmail.com',
   phone: '+63 918 607 6497',
   location: 'Valenzuela, Philippines',
@@ -68,6 +70,7 @@ export const projectFilters = [
 ]
 
 // `featured` gets the wide spotlight card; `role` shows what I did on team projects.
+// Add `gallery: [img('projects/a.webp'), img('projects/b.webp')]` to show more screenshots in the viewer.
 export const projects = [
   {
     category: 'game',
@@ -117,6 +120,19 @@ export const projects = [
   },
 ]
 
+// Competitive games I play. `icon` is a logo from react-icons; `logo` is an official logo image in
+// public/images/games (from Wikipedia). `mono` marks a black logo that gets flipped to white in dark mode.
+export const games = [
+  { name: 'Chess.com', genre: 'Strategy', icon: SiChessdotcom, color: '#81b64c' },
+  { name: 'Valorant', genre: 'Tactical FPS', icon: SiValorant, color: '#fa4454' },
+  { name: 'Mobile Legends', genre: 'MOBA', logo: img('games/mlbb.webp') },
+  { name: 'Roblox', genre: 'Everything', icon: SiRoblox, color: 'currentColor' },
+  { name: 'Tekken 6 · 7 · 8', genre: 'Fighting', logo: img('games/tekken.webp'), mono: true },
+  { name: 'Street Fighter', genre: 'Fighting', logo: img('games/sf.webp') },
+  { name: 'The King of Fighters', genre: 'Fighting', logo: img('games/kof.webp') },
+  { name: 'Clash of Clans', genre: 'Strategy', logo: img('games/coc.webp') },
+]
+
 // Filter tabs on the Certificates page; `category` on each certificate must match an id here.
 export const certificateFilters = [
   { id: 'all', label: 'All' },
@@ -161,5 +177,6 @@ export const socials = [
   { label: 'YouTube', icon: FaYoutube, url: 'https://youtube.com/@zuqwise', color: '#ff0033' },
   { label: 'Discord', icon: FaDiscord, url: 'https://discord.com/channels/@me/701970997892350033', color: '#5865f2' },
   { label: 'Facebook', icon: FaFacebookF, url: 'https://www.facebook.com/jrscarl', color: '#0866ff' },
+  { label: 'TikTok', icon: FaTiktok, url: 'https://www.tiktok.com/@lracsuriaj', color: 'linear-gradient(135deg, #25f4ee 0%, #010101 38%, #010101 62%, #fe2c55 100%)' },
   { label: 'Instagram', icon: FaInstagram, url: 'https://www.instagram.com/jrscrl/', color: 'linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5)' },
 ]

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { FaCertificate, FaGraduationCap, FaLocationDot } from 'react-icons/fa6'
-import { about, gallery, profile, skills } from '../data'
+import { about, gallery, games, profile, skills } from '../data'
 import { mediaId } from '../motion'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
@@ -20,6 +20,9 @@ export default function About({ onOpenImage }) {
           <h2>
             Hello, I&apos;m <span className="accent-text">Jairus Carl</span>
           </h2>
+          <p className="brand-note">
+            Online I go by <strong>Zuqwise</strong>. It&apos;s my IGN, and it&apos;s the name I&apos;m building my brand under.
+          </p>
           {about.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
@@ -28,6 +31,7 @@ export default function About({ onOpenImage }) {
         <Reveal className="info-card glass is-thick" delay={150}>
           <img className="info-avatar" src={profile.photo} alt="" decoding="async" />
           <div className="info-name">{profile.name}</div>
+          <div className="info-brand mono">aka {profile.brand}</div>
           <div className="info-role">{profile.role}</div>
           <ul className="info-list">
             <li><FaGraduationCap /> {profile.school}</li>
@@ -46,6 +50,26 @@ export default function About({ onOpenImage }) {
             <div className="skill-card glass-lite" style={{ '--brand': color }}>
               <Icon className="skill-icon" aria-hidden="true" />
               <span className="skill-name">{name}</span>
+            </div>
+          </Reveal>
+        ))}
+      </ul>
+
+      <h2 className="sub-title">
+        Competitive <span className="accent-text">Games</span>
+      </h2>
+      <p className="sub-desc">Where {profile.brand} comes from. Ranked queues, frame data, and one more game before bed. Always one more.</p>
+      <ul className="skills-grid games-grid">
+        {games.map(({ name, genre, icon: Icon, logo, mono, color }, i) => (
+          <Reveal as="li" key={name} delay={i * 40}>
+            <div className="skill-card game-card glass-lite" style={{ '--brand': color }}>
+              {logo ? (
+                <img className={`game-logo ${mono ? 'is-mono' : ''}`} src={logo} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <Icon className="skill-icon" aria-hidden="true" />
+              )}
+              <span className="skill-name">{name}</span>
+              <span className="game-genre mono">{genre}</span>
             </div>
           </Reveal>
         ))}

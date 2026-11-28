@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { FaArrowUpRightFromSquare, FaStar } from 'react-icons/fa6'
+import { FaArrowUpRightFromSquare, FaExpand, FaStar } from 'react-icons/fa6'
 import { projectFilters, projects } from '../data'
 import { useTilt } from '../hooks'
+import { mediaId } from '../motion'
 import CountUp from '../components/CountUp'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
@@ -11,16 +12,25 @@ import Segmented from '../components/Segmented'
 const countFor = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.category === id).length)
 const pad = (n) => String(n).padStart(2, '0')
 
-function ProjectCard({ project, number }) {
+// Opens the project's screenshots in the lightbox: its `gallery` if it has one, otherwise the cover image.
+const screenshotsOf = (project) =>
+  (project.gallery || [project.image]).map((image, i) => ({ image, caption: i ? `${project.title} (${i + 1})` : project.title }))
+
+function ProjectCard({ project, number, onOpenImage }) {
   const tilt = useTilt(project.featured ? 2 : 5)
   return (
     <motion.article className={`card glass ${project.featured ? 'is-featured' : ''}`} {...tilt}>
-      <div className="card-media">
-        <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" decoding="async" />
+      <button
+        className="card-media card-media-btn"
+        onClick={() => onOpenImage(screenshotsOf(project), 0)}
+        aria-label={`View ${project.title} screenshots`}
+      >
+        <motion.img layoutId={mediaId(project.image)} src={project.image} alt="" loading="lazy" decoding="async" />
         {project.featured && (
           <span className="card-badge liquid"><FaStar aria-hidden="true" /> Featured</span>
         )}
-      </div>
+        <span className="card-media-hint liquid"><FaExpand aria-hidden="true" /> View</span>
+      </button>
       <div className="card-body">
         <span className="card-eyebrow mono">
           {pad(number)}
@@ -45,7 +55,7 @@ function ProjectCard({ project, number }) {
   )
 }
 
-export default function Projects() {
+export default function Projects({ onOpenImage }) {
   const [filter, setFilter] = useState('all')
   const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter)
 
@@ -77,7 +87,7 @@ export default function Projects() {
               layout
               exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.25 } }}
             >
-              <ProjectCard project={project} number={projects.indexOf(project) + 1} />
+              <ProjectCard project={project} number={projects.indexOf(project) + 1} onOpenImage={onOpenImage} />
             </Reveal>
           ))}
         </AnimatePresence>
