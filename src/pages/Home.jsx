@@ -14,7 +14,7 @@ export default function Home() {
   const canHover = useMediaQuery('(hover: hover)')
   const [flipped, setFlipped] = useState(false)
 
-  // Easter egg: clicking the role pill silently cycles the cursor trail (scribble → binary → off).
+  // Easter egg: clicking the role pill silently cycles the cursor trail (off → scribble → binary).
 
   // apple.com-style scroll choreography: the headline recedes and the portrait drifts as you scroll away.
   // Desktop only: on tablets and phones the hero stacks into one tall column (same 900px breakpoint as

@@ -19,6 +19,7 @@ export const profile = {
   intro:
     "IT student at Pamantasan ng Lungsod ng Valenzuela. I build responsive web apps, think in systems, and believe knowing why something works matters as much as knowing how. My code is clean. My sleep schedule? We don't talk about that.",
   photo: img('profile/professional.webp'),
+  avatar: img('profile/avatar.webp'), // close-up crop for the round picture on About
   logo: `${import.meta.env.BASE_URL}logo.svg`,
   email: 'jairuscarlesteban@gmail.com',
   phone: '+63 918 607 6497',

@@ -29,7 +29,7 @@ export default function About({ onOpenImage }) {
         </Reveal>
 
         <Reveal className="info-card glass is-thick" delay={150}>
-          <img className="info-avatar" src={profile.photo} alt="" decoding="async" />
+          <img className="info-avatar" src={profile.avatar} alt="" decoding="async" />
           <div className="info-name">{profile.name}</div>
           <div className="info-brand mono">aka {profile.brand}</div>
           <div className="info-role">{profile.role}</div>

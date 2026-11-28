@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react'
 
 // Cursor trail style, shared by the trail canvas and the hidden toggle on Home
-// (click the "Full Stack Developer" pill to cycle through these).
+// (click the "Full Stack Developer" pill to cycle: off → scribble → binary → off).
 export const trailModes = ['scribble', 'binary', 'off']
 
-let mode = 'scribble'
+let mode = 'off' // no trail until the hidden toggle on Home is clicked
 const listeners = new Set()
 
 export const getTrailMode = () => mode

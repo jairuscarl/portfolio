@@ -29,10 +29,12 @@ export default function CursorTrail() {
     let inking = false
     let colors = ['#ff453a', '#ff9f0a']
 
+    // Sized from the canvas's real on-screen box, not window.innerWidth/innerHeight: those include the
+    // scrollbar, which stretched the drawing so the trail fell short near the right and bottom edges.
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = window.innerWidth * dpr
-      canvas.height = window.innerHeight * dpr
+      canvas.width = Math.round(canvas.clientWidth * dpr)
+      canvas.height = Math.round(canvas.clientHeight * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.lineCap = 'round' // resizing a canvas resets its drawing state
       ctx.lineJoin = 'round'
@@ -74,7 +76,13 @@ export default function CursorTrail() {
     const draw = (now) => {
       while (points.length && now - points[0].time > points[0].life) points.shift()
       while (bits.length && now - bits[0].time > BIT_LIFE) bits.shift()
+      // Wipe the whole buffer in raw pixels. Clearing canvas.width × canvas.height through the scaled
+      // transform missed the right and bottom edges whenever the pixel ratio was below 1 (zoomed-out
+      // browser), so strokes there never faded.
+      ctx.save()
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.restore()
       if (points.length > 2) {
         stroke(now, 'marker', colors[0], WIDTH, 0.45)
         stroke(now, 'pencil', colors[1], WIDTH * 0.4, 0.35)
@@ -119,7 +127,8 @@ export default function CursorTrail() {
         return
       }
       const life = inking ? INK_LIFE : LIFE
-      for (const ev of e.getCoalescedEvents?.() ?? [e]) {
+      const coalesced = e.getCoalescedEvents?.() ?? []
+      for (const ev of coalesced.length ? coalesced : [e]) {
         points.push({ x: ev.clientX, y: ev.clientY, time: now, life, marker: [jitter(), jitter()], pencil: [jitter() * 1.6, jitter() * 1.6] })
       }
       if (points.length > 400) points.splice(0, points.length - 400)
@@ -136,6 +145,9 @@ export default function CursorTrail() {
     })
 
     resize()
+    // Also catches size changes that fire no window resize, like the scrollbar appearing as a page grows.
+    const observer = new ResizeObserver(resize)
+    observer.observe(canvas)
     window.addEventListener('resize', resize)
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerdown', onDown, { passive: true })
@@ -143,6 +155,7 @@ export default function CursorTrail() {
     return () => {
       cancelAnimationFrame(raf)
       unsubscribe()
+      observer.disconnect()
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onDown)
